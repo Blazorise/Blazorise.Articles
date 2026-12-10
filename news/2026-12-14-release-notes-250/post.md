@@ -146,3 +146,17 @@ The browse button and default **“No file selected”** message now follow the 
 We also improved **Tailwind FileInput styling** to better match other Blazorise input components. File inputs now use consistent heights, spacing, typography, and size options, fixing the extra height that could make them look out of place in forms and input groups.
 
 These improvements also apply to **FilePicker**, which uses FileInput internally. The native file selection dialog itself continues to follow the browser or operating system's language.
+
+### More Control Over Validation Styling
+
+One of the things we wanted to improve with validation was to make its rendering behavior more explicit. Previously, inputs could display validation borders automatically, even when developers had not declared any visual feedback for that particular validation state.
+
+While this was convenient, it also meant that Blazorise was making assumptions about how developers wanted their forms to look. Not every form needs a green border around every valid input, and sometimes highlighting only the fields that require attention is enough.
+
+We believe we have found a good balance between convenience and explicit control. Inputs using data annotations or pattern validation now display validation borders based on the feedback components you declare. Adding `ValidationError` gives you error-only styling, while `ValidationWarning` and `ValidationSuccess` enable their respective visual states. An empty feedback component is enough if you only want the border without a message.
+
+Custom `Validator` and `AsyncValidator` callbacks take a slightly different approach. Since developers explicitly assign a validation status through `e.Status`, we respect that decision and render the corresponding border.
+
+The idea is to reduce implicit behavior without introducing unnecessary configuration. What you declare in your markup, or explicitly set in your validation logic, determines how the input is rendered.
+
+**Upgrade note:** If your existing annotation- or pattern-based forms rely on automatic validation borders, add the corresponding feedback components to preserve their previous appearance. The validation rules and results remain unchanged.
