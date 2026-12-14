@@ -8,7 +8,7 @@ image-title: Changes to Blazorise Licensing for ABP Customers
 author-name: Mladen Macanović
 author-image: /assets/img/authors/mladen.png
 category: News
-posted-on: 2026-12-16
+posted-on: 2026-12-14
 read-time: 2 min
 ---
 
