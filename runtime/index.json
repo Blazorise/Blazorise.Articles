@@ -1,9 +1,24 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T10:41:34.153Z",
-  "commit": "959fc69c7fe7",
-  "count": 138,
+  "generatedAt": "2026-12-15T08:43:47.041Z",
+  "commit": "fe659fdde081",
+  "count": 139,
   "items": [
+    {
+      "root": "news",
+      "dir": "news/2026-12-16-volosoft-changes",
+      "slug": "blazorise-licensing-for-abp-customers",
+      "permalink": "/news/blazorise-licensing-for-abp-customers",
+      "title": "Changes to Blazorise Licensing for ABP Customers",
+      "summary": "Starting January 1, 2027, Blazorise licenses will no longer be issued or renewed through ABP. Existing licenses remain valid until their current expiration date.",
+      "postedOn": "2026-12-14",
+      "category": "News",
+      "imageUrl": "img/blazorise-licensing-for-abp-customers.png",
+      "authorName": "Mladen Macanović",
+      "authorImage": "/assets/img/authors/mladen.png",
+      "readTime": "2 min",
+      "pinned": false
+    },
     {
       "root": "news",
       "dir": "news/2026-11-30-release-notes-244",
