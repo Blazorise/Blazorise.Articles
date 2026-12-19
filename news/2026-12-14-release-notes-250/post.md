@@ -41,6 +41,40 @@ Change them to:
 <PackageVersion Include="Blazorise.Bootstrap5" Version="2.5.0" />
 ```
 
+### Bootstrap 6 Provider (Experimental)
+
+Bootstrap 6 brings significant changes to how components are styled and how they interact with the browser. We wanted to give Blazorise developers an opportunity to explore these changes early, without having to rewrite their existing applications or learn a different component API.
+
+The new experimental Bootstrap 6 provider takes advantage of native Bootstrap components, CSS variables, and modern browser capabilities while keeping the familiar Blazorise API.
+
+One particularly interesting change is the use of the native HTML `dialog` element for components such as Modal and Offcanvas. Instead of implementing much of the focus management and layering ourselves, we can now rely on capabilities already provided by the browser. Blazorise remains responsible for managing component state, events, and cancellation.
+
+This is also in line with our ongoing effort to rely more on native browser capabilities wherever it makes sense, reducing the amount of custom logic we need to maintain.
+
+The provider currently targets **Bootstrap 6 Alpha 2** and will continue to evolve alongside Bootstrap itself. As both are still under development, we consider the provider experimental for now.
+
+### Reduced Motion
+
+Until now, animation behavior in Blazorise could vary between CSS providers, particularly when users had reduced motion enabled in their browser or operating system.
+
+Rather than leaving this behavior entirely up to the underlying CSS framework, we wanted to make it an explicit and consistent part of the Blazorise configuration.
+
+The new `ReducedMotion` option gives developers control over whether applications respect the user's system preference, always reduce motion, or continue using normal animations regardless of the system preference.
+
+This is an important accessibility improvement for users who experience discomfort or distraction from animations. It also allows developers to define a consistent animation policy across their entire application, regardless of the CSS provider they use.
+
+The default value is `ReducedMotionMode.Never`, preserving the existing animation behavior and avoiding unexpected visual changes when upgrading.
+
+### Divider Improvements
+
+One of our ongoing goals is to make Blazorise components feel as natural as possible within each supported CSS framework.
+
+Previously, Divider styling was shared across all providers. While this simplified the implementation, it also limited how closely the component could follow the visual conventions of each framework.
+
+We have now moved Divider styling into the individual providers, giving each one control over its appearance, colors, spacing, and typography.
+
+Although this is a relatively small change, it helps make applications feel more visually consistent. Sharing a common component API does not necessarily mean that every provider should render components in exactly the same way.
+
 ### Theme Sharing Across Render Modes
 
 Managing themes in Blazor Web Apps is now easier, especially when working with different render modes.
